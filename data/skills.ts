@@ -2,6 +2,24 @@ import type { SkillGroup } from "@/types/content";
 
 export const skillGroups: SkillGroup[] = [
   {
+    title: "AI Agents & Automation",
+    icon: "bot",
+    skills: [
+      "AI Agents · Tool Calling",
+      "MCP Servers",
+      "Agentic RAG",
+      "LangGraph",
+      "n8n",
+      "WhatsApp Cloud API",
+      "Telegram Bot API",
+      "Structured Outputs & Evals",
+      "Human-in-the-Loop Design",
+      "Claude · OpenAI · Gemini · Groq",
+      "Apify",
+      "Webhooks",
+    ],
+  },
+  {
     title: "Core AI & ML",
     icon: "brain",
     skills: [

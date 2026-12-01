@@ -57,7 +57,7 @@ export interface WorkExperience {
 export interface SkillGroup {
   title: string;
   /** Lucide icon name, resolved in the Skills section. */
-  icon: "brain" | "server" | "blocks" | "target" | "plug";
+  icon: "bot" | "brain" | "server" | "blocks" | "target" | "plug";
   skills: string[];
 }
 

@@ -3,11 +3,127 @@ import type { Project } from "@/types/content";
 const GH = "https://github.com/Sayrikey1";
 
 /**
- * Every entry maps to a real public repository. `image` stays null until a real
+ * Entries with `links.github` map to a real public repository. Client work has
+ * no repo link and never names the client. `image` stays null until a real
  * screenshot exists at /public/images/projects/{slug}.png — the card component
  * falls back to the category visual automatically.
  */
 export const projects: Project[] = [
+  {
+    slug: "ai-travel-booking-agent",
+    title: "AI Travel-Booking Agent",
+    oneLiner:
+      "An agentic-RAG travel agent that books flights and buses over WhatsApp and Telegram, live in Nigeria and Kenya.",
+    description:
+      "Customers search, book, pay for and manage flight and bus trips inside a chat, with no account or login. The agent reaches booking and payment systems through MCP servers, keeps answers grounded in source data with retrieval and caching, and hands any conversation it cannot resolve to a human consultant. Client work, so no public repository.",
+    category: "ai-ml",
+    stack: [
+      "Python",
+      "MCP",
+      "Agentic RAG",
+      "WhatsApp Cloud API",
+      "Telegram Bot API",
+      "Paystack",
+    ],
+    links: {},
+    highlight: true,
+    metrics: [
+      "Live in Nigeria and Kenya",
+      "WhatsApp, Telegram and web channels",
+    ],
+    image: null,
+    order: 1,
+    caseStudy: {
+      problem:
+        "Travel customers want to book over chat, but a scripted bot breaks the moment a trip involves passenger rules, a payment step or a change of plan. Ticket issuance is money, so the agent cannot guess.",
+      approach: [
+        "Architected a channel-agnostic agent: one conversation API with WhatsApp Cloud API, Telegram and web adapters, so adding a channel means writing an adapter, not rebuilding the agent.",
+        "Connected the agent to booking and payment systems through MCP servers, so it calls the real APIs for search, payment and ticketing instead of describing them.",
+        "Kept answers grounded with retrieval and caching over source data, and routed conversations the agent cannot resolve to a human consultant.",
+        "Delivered the multi-language, region-aware booking flow: confirmations, payments, check-in and boarding reminders, and ticket issuance.",
+      ],
+      outcome:
+        "A booking agent live on WhatsApp in Nigeria and Kenya that takes a customer from search to issued ticket inside one conversation.",
+    },
+  },
+  {
+    slug: "social-lead-hunter",
+    title: "Social Lead Hunter",
+    oneLiner:
+      "An n8n agent that finds buyers on X, LinkedIn and Facebook and runs approval-gated email outreach.",
+    description:
+      "Every four hours it pulls posts from X, LinkedIn and Facebook, drops ones it has already seen, and has an LLM score buying intent against a structured schema. Qualified leads get a tailored email draft, an Apollo email lookup when needed, a Google Sheets row and a Telegram alert. Only approved emails go out, and follow-ups stop when the lead replies.",
+    category: "ai-ml",
+    stack: [
+      "n8n",
+      "Claude",
+      "Apify",
+      "Apollo",
+      "Google Sheets",
+      "Telegram Bot API",
+    ],
+    links: {},
+    highlight: true,
+    metrics: ["Approval-gated sending", "Follow-ups stop on reply"],
+    image: null,
+    order: 2,
+    caseStudy: {
+      problem:
+        "Buying signals on social media (\"looking for someone to build…\") go cold within hours, and manual prospecting cannot keep up. Fully automatic outreach has the opposite problem: it spams people and burns the sending domain.",
+      approach: [
+        "Scheduled n8n triggers pull recent posts from X search and from LinkedIn and Facebook via Apify, normalise them into one shape and skip anything already seen.",
+        "Claude Haiku scores buying intent through a structured output parser, so only qualified leads move on and every score is machine-readable.",
+        "Claude Sonnet drafts personalised outreach, Apollo fills in missing email addresses, and each lead lands in Google Sheets with a Telegram alert.",
+        "Sending is gated: only rows marked approved go out, in paced batches, and an inbox watcher marks a lead as replied so its follow-ups stop.",
+      ],
+      outcome:
+        "A lead pipeline that runs around the clock on its own, while sending stays under human approval.",
+    },
+  },
+  {
+    slug: "fleet-copilot",
+    title: "Fleet Copilot",
+    oneLiner:
+      "A LangGraph agent for IT admins that answers fleet-health questions and only acts after human approval.",
+    description:
+      "An agentic copilot over device-fleet telemetry. It answers fleet-health and compliance questions with device-level citations, surfaces trends such as battery end-of-life and compliance drift, and proposes actions that run only after explicit human approval. Tenant isolation, evidence-gated actions and an append-only audit trail are enforced in code, not in the prompt.",
+    category: "ai-ml",
+    stack: ["LangGraph", "Claude", "Python", "SQLite", "Evals"],
+    links: { github: `${GH}/fleet-copilot` },
+    highlight: true,
+    metrics: [
+      "Every action held for human approval",
+      "Deterministic eval suite, no API key needed",
+    ],
+    image: null,
+    order: 3,
+    caseStudy: {
+      problem:
+        "An assistant with access to a company's device fleet can do real damage: cite devices that do not exist, leak data across tenants, or act without sign-off.",
+      approach: [
+        "Built an explicit LangGraph agent (plan, act, verify, approve, audit) instead of a free-running loop.",
+        "Read tools run deterministic SQL, and a grounding verifier rejects any device ID the evidence does not support, so every claim is cited to a device and timestamp.",
+        "Four action tools (upgrade order, remediation ticket, replacement flag, employee notice) are held for approval with LangGraph interrupt(), and every step is written to an append-only audit log.",
+        "Enforced tenant isolation and evidence gating at the data layer, and wrote a deterministic evaluation suite that runs offline without an API key.",
+      ],
+      outcome:
+        "A copilot whose safety rules hold even when the model misbehaves, with an offline test suite that checks them.",
+    },
+  },
+  {
+    slug: "agentic-personal-assistant",
+    title: "Agentic Personal Assistant",
+    oneLiner:
+      "An AI assistant that carries out everyday tasks through MCP servers, not just answers questions.",
+    description:
+      "Built for users in Africa and the diaspora. The assistant acts through MCP servers for payments, bookings, messaging and scheduling, and uses live web search to find vendors and places, treating search results as untrusted input. Client work, so no public repository.",
+    category: "ai-ml",
+    stack: ["Python", "MCP", "Tool Calling", "Web Search"],
+    links: {},
+    highlight: false,
+    image: null,
+    order: 10,
+  },
   {
     slug: "code-and-clause",
     title: "Code & Clause",
@@ -31,7 +147,7 @@ export const projects: Project[] = [
       "Grounded retrieval with citations",
     ],
     image: null,
-    order: 1,
+    order: 4,
     caseStudy: {
       problem:
         "Nigerian technology regulation is spread across long PDF policy documents that founders and engineers rarely read end to end. Keyword search over them is close to useless, and a general-purpose chatbot will confidently invent provisions that do not exist.",
@@ -65,7 +181,7 @@ export const projects: Project[] = [
     highlight: true,
     metrics: ["Managed migrations via Alembic", "JWT-authenticated endpoints"],
     image: null,
-    order: 2,
+    order: 5,
     caseStudy: {
       problem:
         "Most retrieval demos stop at a notebook: no authentication, no schema management, no separation between relational and vector state. That is not deployable against real credit data.",
@@ -98,7 +214,7 @@ export const projects: Project[] = [
     highlight: true,
     metrics: ["90%+ test coverage", "CI/CD via GitHub Actions", "Dockerised"],
     image: null,
-    order: 3,
+    order: 6,
   },
   {
     slug: "drm-video-server",
@@ -121,7 +237,7 @@ export const projects: Project[] = [
     highlight: true,
     metrics: ["Signed-cookie content protection", "Adaptive bitrate delivery"],
     image: null,
-    order: 4,
+    order: 7,
   },
   {
     slug: "video-subtitle-generator",
@@ -136,7 +252,7 @@ export const projects: Project[] = [
     highlight: true,
     metrics: ["20+ output languages"],
     image: null,
-    order: 5,
+    order: 8,
   },
   {
     slug: "ocr-app",
@@ -154,7 +270,7 @@ export const projects: Project[] = [
       "Local inference, no data egress",
     ],
     image: null,
-    order: 6,
+    order: 9,
   },
 
   // ── Secondary grid ────────────────────────────────────────────────
@@ -170,7 +286,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/Ride-Hailing-App` },
     highlight: false,
     image: null,
-    order: 7,
+    order: 11,
   },
   {
     slug: "movie-recommender",
@@ -184,7 +300,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/movie-recommender` },
     highlight: false,
     image: null,
-    order: 8,
+    order: 12,
   },
   {
     slug: "recommendation-engine",
@@ -198,7 +314,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/recommendation-engine` },
     highlight: false,
     image: null,
-    order: 9,
+    order: 13,
   },
   {
     slug: "motion-detector",
@@ -211,7 +327,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/MotionDetector` },
     highlight: false,
     image: null,
-    order: 10,
+    order: 14,
   },
   {
     slug: "storefront2",
@@ -224,7 +340,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/storefront2` },
     highlight: false,
     image: null,
-    order: 11,
+    order: 15,
   },
   {
     slug: "c-shirts-store",
@@ -237,7 +353,7 @@ export const projects: Project[] = [
     links: { github: `${GH}/c-shirts-store` },
     highlight: false,
     image: null,
-    order: 12,
+    order: 16,
   },
 ];
 

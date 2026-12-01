@@ -1,5 +1,6 @@
 import {
   Blocks,
+  Bot,
   Brain,
   Plug,
   Server,
@@ -27,15 +28,16 @@ interface GroupLayout {
  * attached to their group even if the data is reordered.
  */
 const GROUP_LAYOUT: Record<SkillGroup["icon"], GroupLayout> = {
-  brain: {
-    icon: Brain,
+  bot: {
+    icon: Bot,
     span: "sm:col-span-2 lg:col-span-3",
     featured: true,
   },
+  brain: { icon: Brain, span: "sm:col-span-2 lg:col-span-3", featured: false },
   server: { icon: Server, span: "lg:col-span-3", featured: false },
-  blocks: { icon: Blocks, span: "lg:col-span-2", featured: false },
-  target: { icon: Target, span: "lg:col-span-2", featured: false },
-  plug: { icon: Plug, span: "lg:col-span-2", featured: false },
+  blocks: { icon: Blocks, span: "lg:col-span-3", featured: false },
+  target: { icon: Target, span: "lg:col-span-3", featured: false },
+  plug: { icon: Plug, span: "lg:col-span-3", featured: false },
 };
 
 /** Diagonal accent wash, only on the featured card. */
@@ -63,7 +65,7 @@ export function Skills() {
             <span className="text-gradient">production infrastructure</span>
           </>
         }
-        lead="Five areas I work in daily — the modelling at one end, the infrastructure that has to keep it standing at the other, and the payment and platform plumbing in between."
+        lead="Six areas I work in daily — agents and models at one end, the infrastructure that has to keep them standing at the other, and the payment and platform plumbing in between."
       />
 
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">

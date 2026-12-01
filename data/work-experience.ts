@@ -16,9 +16,9 @@ export const workExperience: WorkExperience[] = [
       "Izifin engineers high-performance fintech solutions and intelligent backend server networks.",
     highlights: [
       {
-        label: "IziSentinel security infrastructure",
+        label: "IziSentinel anti-money laundering (AML) system",
         detail:
-          "Built a fraud detection system using unsupervised machine learning and real-time anomaly analysis to protect financial ecosystems and user trust.",
+          "Built an unsupervised machine learning system that ingests high transaction volumes hourly, compares extracted data against model predictions and flags significant gaps, sending graphs and alerts to Slack/Teams for human review (98% F1-score).",
       },
       {
         label: "Merchant intelligence & AI automation",
@@ -110,6 +110,11 @@ export const workExperience: WorkExperience[] = [
         label: "Video recommendation system",
         detail:
           "Designed and deployed the AI ranking algorithms behind the main video feed, curating creator content for engagement and order conversion.",
+      },
+      {
+        label: "Video processing & streaming",
+        detail:
+          "Built the video processing and streaming pipeline that powers the creator video feed.",
       },
       {
         label: "“Bites” gamification & wallet architecture",
@@ -204,6 +209,11 @@ export const workExperience: WorkExperience[] = [
     summary:
       "Led engineering at an early-stage AI company building data analysis tooling.",
     highlights: [
+      {
+        label: "Technical leadership",
+        detail:
+          "Led the engineering and machine learning team, owning the technical vision, system architecture and mentoring of engineers.",
+      },
       {
         label: "LLM chatbot development",
         detail:

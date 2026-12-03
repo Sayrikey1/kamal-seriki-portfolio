@@ -69,7 +69,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "target",
     skills: [
       "Payment Infrastructure",
-      "Fraud Detection",
+      "Anti-Money Laundering (AML)",
       "Healthcare Workforce Planning",
       "Creator Economy Monetization",
       "Geospatial Logistics",

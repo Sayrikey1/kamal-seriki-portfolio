@@ -1,6 +1,6 @@
 # Kamal Seriki — Portfolio
 
-Personal site for Kamaldeen Seriki, Senior AI Engineer & Backend Architect.
+Personal site for Kamaldeen Seriki, Senior AI/ML Engineer.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, React Three Fiber,
 GSAP ScrollTrigger and Motion. Dark and light themes, an Apple-style liquid-glass

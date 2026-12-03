@@ -33,7 +33,7 @@ const mono = JetBrains_Mono({
 });
 
 const description =
-  "Senior AI Engineer & Backend Architect with 5+ years building fraud detection, recommender systems and distributed backends across fintech, healthcare and creator platforms. Python, Django, FastAPI, .NET and Solidity.";
+  "Senior AI/ML Engineer with 6+ years building LLM agents, RAG systems, anti-money-laundering ML, recommender systems and the backends behind them across fintech, healthcare and creator platforms. Python, PyTorch, FastAPI, Django and AWS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -116,7 +116,8 @@ const personSchema = {
     "Backend Architecture",
     "Recommender Systems",
     "Retrieval-Augmented Generation",
-    "Fraud Detection",
+    "Anti-Money Laundering",
+    "MLOps",
     "Solidity",
   ],
   sameAs: [links.github, links.linkedin, links.scholar],

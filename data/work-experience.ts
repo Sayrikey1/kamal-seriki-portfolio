@@ -18,7 +18,7 @@ export const workExperience: WorkExperience[] = [
       {
         label: "IziSentinel anti-money laundering (AML) system",
         detail:
-          "Built an unsupervised machine learning system that ingests high transaction volumes hourly, compares extracted data against model predictions and flags significant gaps, sending graphs and alerts to Slack/Teams for human review (98% F1-score).",
+          "Built an anomaly-detection system that ingests high transaction volumes hourly, compares extracted data against model predictions and flags significant gaps, sending graphs and alerts to Slack/Teams for human review (98% F1-score).",
       },
       {
         label: "Merchant intelligence & AI automation",
@@ -52,7 +52,7 @@ export const workExperience: WorkExperience[] = [
       "SQL Server",
       "PostgreSQL",
       "Grafana",
-      "Unsupervised ML",
+      "Anomaly Detection",
       "CI/CD",
     ],
     logo: null,

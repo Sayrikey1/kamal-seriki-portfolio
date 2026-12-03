@@ -122,7 +122,7 @@ export function Experience() {
             <span className="text-gradient">throughline</span>
           </>
         }
-        lead="Backend architecture and applied machine learning, shipped inside products that had to work — fraud detection, recommender systems, computer vision on the edge."
+        lead="Backend architecture and applied machine learning, shipped inside products that had to work — anti-money-laundering ML, recommender systems, computer vision on the edge."
       />
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

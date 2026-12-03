@@ -27,7 +27,7 @@ export const certifications: Certification[] = [
     issuer: "Selected work",
     kind: "award",
     detail:
-      "Staffing prediction models, viral content recommenders, fraud detection at a 98% F1-score, and motion detection systems.",
+      "Staffing prediction models, viral content recommenders, AML anomaly detection at a 98% F1-score, and motion detection systems.",
   },
 ];
 
